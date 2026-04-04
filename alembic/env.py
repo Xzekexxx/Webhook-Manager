@@ -10,6 +10,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from app.core.config import get_settings
 from app.db.base import Base
+from app.db.models.user import User
+
 
 settings = get_settings()
 
