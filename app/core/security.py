@@ -7,7 +7,9 @@ from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
+from app.db.models.webhook import WebhookEndpoint
 from app.schemas.user import Users
+from app.schemas.webhook import WebhookinBD
 from app.core.config import get_settings
 from app.db.models.user import User
 from app.db.session import get_session
@@ -41,3 +43,8 @@ def hash_password(password: str):
 
 def validate_password(password: str, hashed_password: str):
     return bcrypt.checkpw(password.encode(), hashed_password.encode('utf-8'))
+
+async def get_user_webhooks(user_id: int, db: AsyncSession):
+    webhooks = (await db.execute(select(WebhookEndpoint).where(WebhookEndpoint.user_id == user_id))).scalars().all()
+
+    return [WebhookinBD.model_validate(w).model_dump() for w in webhooks]
