@@ -18,6 +18,7 @@ class WebhooksOUT(BaseModel):
     id: int
     user_id: int
     url: str
+    secret: str
     is_activate: bool
 
     model_config = ConfigDict(from_attributes=True)
